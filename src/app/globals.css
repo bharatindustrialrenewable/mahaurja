@@ -106,17 +106,13 @@ h1, h2, h3, h4 {
 }
 
 /* Both header backgrounds are layers, so that switching between them can animate */
-.navbar::before,
-.navbar::after {
+.navbar::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-}
-
-/* Frosted white: wipes in from the logo side, wipes back out at the top of the page */
-.navbar::before {
+  /* Frosted white: wipes in from the logo side, wipes back out at the top of the page */
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
@@ -124,12 +120,17 @@ h1, h2, h3, h4 {
   transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* White behind the logo only, fading out before the links */
-.navbar::after {
-  background: linear-gradient(90deg, rgba(255,255,255,0.95) 0, rgba(255,255,255,0.88) calc(5% + 160px), rgba(255,255,255,0) calc(5% + 270px));
-  opacity: 0;
-  transition: opacity 0.6s ease;
+/* Both logos sit on top of each other and cross-fade */
+.nav-logo { display: grid; }
+.nav-logo img {
+  grid-area: 1 / 1;
+  height: 72px;
+  object-fit: contain;
+  transition: opacity 0.4s ease;
 }
+.logo-light { opacity: 0; }
+.navbar.transparent .logo-light { opacity: 1; }
+.navbar.transparent .logo-dark { opacity: 0; }
 
 .navbar.scrolled {
   padding: 0.75rem 5%;
@@ -141,10 +142,9 @@ h1, h2, h3, h4 {
   box-shadow: none;
 }
 .navbar.transparent::before { clip-path: inset(0 100% 0 0); }
-.navbar.transparent::after { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar, .navbar::before, .navbar::after { transition: none; }
+  .navbar, .navbar::before, .nav-logo img { transition: none; }
 }
 .navbar.transparent .nav-links a {
   color: rgba(255, 255, 255, 0.9);

@@ -39,7 +39,11 @@ export function Navbar() {
   return (
     <nav className={`navbar ${isScrolled ? "scrolled" : ""} ${isTransparent ? "transparent" : ""}`}>
       <Link href="/" className="nav-brand">
-        <img src="/assets/images/logo.webp" alt="Mahaurja Logo" style={{ height: "72px", objectFit: "contain" }} />
+        <span className="nav-logo">
+          <img src="/assets/images/logo.webp" alt="Mahaurja Logo" className="logo-dark" />
+          {/* White lettering, shown while the header is transparent */}
+          <img src="/assets/images/logo-light.webp" alt="" aria-hidden="true" className="logo-light" />
+        </span>
       </Link>
       
       {/* Desktop Links */}
