@@ -102,7 +102,7 @@ h1, h2, h3, h4 {
   align-items: center;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  transition: padding 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 /* Both header backgrounds are layers, so that switching between them can animate */
@@ -112,12 +112,9 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* Frosted white: wipes in from the logo side, wipes back out at the top of the page */
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  /* Only opacity is animated: no blur or size change, so it stays smooth over video */
+  background: rgba(255, 255, 255, 0.96);
+  transition: opacity 0.2s ease;
 }
 
 /* Both logos sit on top of each other and cross-fade */
@@ -126,14 +123,13 @@ h1, h2, h3, h4 {
   grid-area: 1 / 1;
   height: 72px;
   object-fit: contain;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.2s ease;
 }
 .logo-light { opacity: 0; }
 .navbar.transparent .logo-light { opacity: 1; }
 .navbar.transparent .logo-dark { opacity: 0; }
 
 .navbar.scrolled {
-  padding: 0.75rem 5%;
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.12);
 }
 
@@ -141,7 +137,7 @@ h1, h2, h3, h4 {
   border-bottom-color: rgba(255, 255, 255, 0.1);
   box-shadow: none;
 }
-.navbar.transparent::before { clip-path: inset(0 100% 0 0); }
+.navbar.transparent::before { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .navbar, .navbar::before, .nav-logo img { transition: none; }
@@ -1730,3 +1726,10 @@ footer {
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Home hero text and buttons are centred */
+.hero-content-box { text-align: center; }
+.hero-content-box .hero-h1,
+.hero-content-box .hero-h2 { margin-inline: auto; text-wrap: balance; }
+.hero-content-box .hero-ctas { justify-content: center; }
+.hero-h1 em { font-style: normal; color: #c2410c; }

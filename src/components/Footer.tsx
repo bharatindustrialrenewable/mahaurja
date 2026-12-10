@@ -13,6 +13,9 @@ export function Footer() {
 
           {/* Left Column - About */}
           <div className="flex flex-col">
+            <Link href="/" className="self-start mb-6">
+              <img src="/assets/images/logo-light.webp" alt="Mahaurja" width={500} height={218} loading="lazy" style={{ width: "200px", height: "auto" }} />
+            </Link>
             <h3 className="!text-white font-bold text-base mb-2">
               About
             </h3>

@@ -96,7 +96,7 @@ export default function Home() {
         </div>
 
         <div className="hero-content-box">
-          <h1 className="hero-h1">{t("hero_h1" as any)}</h1>
+          <h1 className="hero-h1" dangerouslySetInnerHTML={{ __html: t("hero_h1" as any) }} />
           <p className="hero-h2">{t("hero_h2" as any)}</p>
           <div className="hero-ctas">
             <Link href="/contact" className="btn-hero-primary">{t("hero_quote" as any)}</Link>

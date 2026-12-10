@@ -8,7 +8,7 @@ export const translations = {
     nav_contact: "Contact Us",
 
     // --- SECTION 1: HERO ---
-    hero_h1: "Biomass pellets for industrial boilers, made in Barnagar, Ujjain (M.P.) and supplied globally.",
+    hero_h1: "<em>Biomass pellets</em> for industrial boilers, made in Barnagar, Ujjain (M.P.) and <em>supplied globally.</em>",
     hero_h2: "Bharat Industrial & Renewables LLP makes MAHAURJA pellets from farm and forest residue, to replace coal, diesel and gas.",
     hero_quote: "Get a quote",
     hero_plant: "About Us",
@@ -184,7 +184,7 @@ export const translations = {
     nav_contact: "संपर्क करें",
 
     // --- SECTION 1: HERO ---
-    hero_h1: "औद्योगिक बॉयलर के लिए बायोमास पेलेट्स, बड़नगर, उज्जैन (म.प्र.) में निर्मित और दुनिया भर में सप्लाई।",
+    hero_h1: "औद्योगिक बॉयलर के लिए <em>बायोमास पेलेट्स</em>, बड़नगर, उज्जैन (म.प्र.) में निर्मित और <em>दुनिया भर में सप्लाई।</em>",
     hero_h2: "भारत इंडस्ट्रियल एंड रिन्यूएबल्स LLP कृषि और वन अवशेषों से महाऊर्जा पेलेट्स बनाती है, जो कोयला, डीजल और गैस की जगह लेते हैं।",
     hero_quote: "कोटेशन लें",
     hero_plant: "हमारे बारे में",
