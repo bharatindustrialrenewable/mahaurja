@@ -172,6 +172,9 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              // Block pinch zoom: trackpads send it as ctrl+wheel, Safari as gesture events
+              document.addEventListener('wheel', function(e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+              document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
               if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
                 document.documentElement.classList.add('production-protection');
                 document.addEventListener('contextmenu', function(e) { e.preventDefault(); });

@@ -34,7 +34,8 @@ export default function About() {
           alt="About Mahaurja" 
           fill 
           style={{ objectFit: "cover", objectPosition: "center" }}
-          priority 
+          preload
+          sizes="100vw"
         />
         {/* Dark gradient overlay so text is readable */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, background: "linear-gradient(to right, rgba(6,64,36,0.9) 0%, rgba(6,64,36,0.6) 40%, rgba(6,64,36,0.1) 100%)", zIndex: 1 }} />
@@ -76,7 +77,7 @@ export default function About() {
             }}>
             {[
               { icon: <Building2 size={24} color="#fcd34d" />, num: "2,00,000+", label: "SQ. FT. FACILITY" },
-              { icon: <BarChart3 size={24} color="#fcd34d" />, num: "120 TPD", label: "PRODUCTION CAPACITY" },
+              { icon: <BarChart3 size={24} color="#fcd34d" />, num: "100 TPD", label: "PRODUCTION CAPACITY" },
               { icon: <Sun size={24} color="#fcd34d" />, num: "550 kW", label: "SOLAR POWERED" },
               { icon: <CheckCircle2 size={24} color="#fcd34d" />, num: "100%", label: "LAB TESTED BATCHES" },
             ].map((stat, i) => (
@@ -154,7 +155,7 @@ export default function About() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "2rem" }}>
               
               {/* Card 1 */}
-              <motion.div variants={fadeUp} style={{ flex: "1 1 300px", background: "#0a4a2a", borderRadius: "20px", padding: "2rem", border: "1px solid rgba(255,255,255,0.05)", display: "flex", flexDirection: "column" }}>
+              <motion.div variants={fadeUp} style={{ flex: "1 1 300px", minWidth: 0, background: "#0a4a2a", borderRadius: "20px", padding: "2rem", border: "1px solid rgba(255,255,255,0.05)", display: "flex", flexDirection: "column" }}>
                 <div style={{ width: "50px", height: "50px", borderRadius: "12px", background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1.5rem" }}>
                   <Building size={24} color="#4ade80" />
                 </div>
@@ -167,7 +168,7 @@ export default function About() {
               </motion.div>
 
               {/* Card 2 (Featured) */}
-              <motion.div variants={fadeUp} style={{ flex: "1 1 300px", background: "#0c5836", borderRadius: "20px", padding: "2rem", border: "1px solid #fcd34d", display: "flex", flexDirection: "column", transform: "translateY(-10px)", boxShadow: "0 20px 40px rgba(0,0,0,0.3)" }}>
+              <motion.div variants={fadeUp} style={{ flex: "1 1 300px", minWidth: 0, background: "#0c5836", borderRadius: "20px", padding: "2rem", border: "1px solid #fcd34d", display: "flex", flexDirection: "column", transform: "translateY(-10px)", boxShadow: "0 20px 40px rgba(0,0,0,0.3)" }}>
                 <div style={{ width: "50px", height: "50px", borderRadius: "12px", background: "rgba(252,211,77,0.15)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1.5rem" }}>
                   <Factory size={24} color="#fcd34d" />
                 </div>
@@ -175,12 +176,12 @@ export default function About() {
                 <p style={{ opacity: 0.9, color: "white", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: "2rem", flex: 1 }}>{t("about_mfg_desc")}</p>
                 <div style={{ display: "flex", gap: "1rem", background: "rgba(0,0,0,0.2)", padding: "1rem", borderRadius: "12px" }}>
                   <div style={{ flex: 1 }}>
-                    <div style={{ color: "#fcd34d", fontWeight: 800, fontSize: "1.1rem" }}>120 TPD</div>
+                    <div style={{ color: "#fcd34d", fontWeight: 800, fontSize: "1.1rem" }}>100 TPD</div>
                     <div style={{ fontSize: "0.7rem", fontWeight: 600, opacity: 0.8, letterSpacing: "0.5px" }}>DAILY OUTPUT</div>
                   </div>
                   <div style={{ width: "1px", background: "rgba(255,255,255,0.1)" }} />
                   <div style={{ flex: 1 }}>
-                    <div style={{ color: "#fcd34d", fontWeight: 800, fontSize: "1.1rem" }}>36,000+</div>
+                    <div style={{ color: "#fcd34d", fontWeight: 800, fontSize: "1.1rem" }}>30,000+</div>
                     <div style={{ fontSize: "0.7rem", fontWeight: 600, opacity: 0.8, letterSpacing: "0.5px" }}>MT / YEAR</div>
                   </div>
                   <div style={{ width: "1px", background: "rgba(255,255,255,0.1)" }} />
@@ -192,7 +193,7 @@ export default function About() {
               </motion.div>
 
               {/* Card 3 */}
-              <motion.div variants={fadeUp} style={{ flex: "1 1 300px", background: "#0a4a2a", borderRadius: "20px", padding: "2rem", border: "1px solid rgba(255,255,255,0.05)", display: "flex", flexDirection: "column" }}>
+              <motion.div variants={fadeUp} style={{ flex: "1 1 300px", minWidth: 0, background: "#0a4a2a", borderRadius: "20px", padding: "2rem", border: "1px solid rgba(255,255,255,0.05)", display: "flex", flexDirection: "column" }}>
                 <div style={{ width: "50px", height: "50px", borderRadius: "12px", background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1.5rem" }}>
                   <Anchor size={24} color="#4ade80" />
                 </div>
@@ -226,9 +227,9 @@ export default function About() {
             }}>
             
             {/* Avatar & Name */}
-            <div style={{ flex: "1 1 300px", textAlign: "center", minWidth: "300px" }}>
+            <div style={{ flex: "1 1 300px", textAlign: "center", minWidth: "min(300px, 100%)" }}>
               <div style={{ width: "220px", height: "220px", borderRadius: "50%", margin: "0 auto 1.5rem", overflow: "hidden", border: "6px solid #0c5836", boxShadow: "0 15px 30px rgba(12, 88, 54, 0.15)" }}>
-                <img src="/assets/images/ceo.jpg" alt="Harsh Jain" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src="/assets/images/ceo.webp" alt="Harsh Jain" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <h2 style={{ fontSize: "2.2rem", fontWeight: 800, color: "#111", margin: "0 0 6px 0" }}>Harsh Jain</h2>
               <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#ea580c", textTransform: "uppercase", letterSpacing: "1.5px" }}>FOUNDER & DIRECTOR</div>

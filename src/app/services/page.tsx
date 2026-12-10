@@ -33,7 +33,8 @@ export default function Services() {
           alt="Services Mahaurja" 
           fill 
           style={{ objectFit: "cover", objectPosition: "center" }}
-          priority 
+          preload
+          sizes="100vw"
         />
         {/* Gradient Overlay */}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(6,64,43,1) 0%, rgba(6,64,43,0.85) 35%, rgba(6,64,43,0) 100%)", zIndex: 1 }} />

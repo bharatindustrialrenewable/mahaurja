@@ -9,7 +9,7 @@ import {
   ChevronRight, ChevronDown, Wheat, Package, ArrowRight,
   Droplet, Clock, TrendingUp, Cloud
 } from "lucide-react";
-import { motion, AnimatePresence, useInView, type Variants } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
 // ─── Animation Variants ───────────────────────────────────
@@ -40,10 +40,10 @@ function AnimatedNumber({ value, suffix = "" }: { value: string; suffix?: string
 
 // ─── Feedstock card ───────────────────────────────────────
 const feedItems = [
-  { icon: "🥜", key: "feed_1", image: "/assets/images/straw.png" }, // Using straw placeholder for now
-  { icon: "🌲", key: "feed_2", image: "/assets/images/wood.png" },
-  { icon: "🌾", key: "feed_3", image: "/assets/images/groundnut.png" },
-  { icon: "🌱", key: "feed_4", image: "/assets/images/husk.jpg" }, // Sprout fallback
+  { icon: "🥜", key: "feed_1", image: "/assets/images/straw.webp" }, // Using straw placeholder for now
+  { icon: "🌲", key: "feed_2", image: "/assets/images/wood.webp" },
+  { icon: "🌾", key: "feed_3", image: "/assets/images/groundnut.webp" },
+  { icon: "🌱", key: "feed_4", image: "/assets/images/husk.webp" }, // Sprout fallback
 ];
 
 // ─── ROI Calculation ──────────────────────────────────────
@@ -51,19 +51,18 @@ const savingsMultiplier: Record<string, number> = { coal: 0.55, diesel: 0.72, ga
 
 export default function Home() {
   const { t } = useTranslation();
-  const [rotatorIdx, setRotatorIdx] = useState(0);
   const [fuelType, setFuelType] = useState<"coal" | "diesel" | "gas">("diesel");
   const [monthlySpend, setMonthlySpend] = useState(200000);
+  const [spendText, setSpendText] = useState<string | null>(null); // set only while typing
   const [activeFeed, setActiveFeed] = useState<number | null>(null);
-
-  // Rotator
-  useEffect(() => {
-    const id = setInterval(() => setRotatorIdx((p) => (p === 0 ? 1 : 0)), 4500);
-    return () => clearInterval(id);
-  }, []);
 
   const savings = Math.round(monthlySpend * savingsMultiplier[fuelType]);
   const co2Annual = Math.round((monthlySpend / 10000) * (fuelType === "coal" ? 2.3 : fuelType === "diesel" ? 2.68 : 2.02) * 12);
+  const pelletSpend = monthlySpend - savings;
+  const savingsPct = Math.round(savingsMultiplier[fuelType] * 100);
+  const sliderPct = Math.min(100, Math.max(0, (monthlySpend - 50000) / 19500));
+  const fuelName = t(`roi_fuel_${fuelType}` as any);
+  const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
   return (
     <main>
@@ -80,6 +79,7 @@ export default function Home() {
             loop
             playsInline
             preload="auto"
+            poster="/assets/images/hero-poster.webp"
           >
             {/* 
               🎬 HIGH-QUALITY PLACEHOLDER — cinematic green agriculture/harvest aerial.
@@ -88,65 +88,30 @@ export default function Home() {
             */}
             {/* Primary: Local Optimized Video (Fast Loading) */}
             <source
-              src="/hero-bg-optimized.mp4"
+              src="/hero-bg-720.mp4"
               type="video/mp4"
             />
           </video>
           <div className="video-overlay" />
         </div>
 
-        {/* Hero Content */}
-        <motion.div
-          className="hero-content-box"
-          initial="hidden"
-          animate="visible"
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp} className="hero-badge">
-            <Leaf size={14} /> BHARAT INDUSTRIAL & RENEWABLES LLP
-          </motion.div>
-
-          <motion.h1 
-            variants={fadeUp} 
-            className="hero-h1"
-            dangerouslySetInnerHTML={{ __html: t("hero_h1" as any) }}
-          />
-
-          <motion.p variants={fadeUp} className="hero-h2">
-            {t("hero_h2" as any)}
-          </motion.p>
-
-          {/* Rotator */}
-          <motion.div variants={fadeUp} className="hero-rotator-wrap">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={rotatorIdx}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45 }}
-                className="hero-rotator-text"
-              >
-                {rotatorIdx === 0 ? t("hero_rotator_1" as any) : t("hero_rotator_2" as any)}
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
-
-          {/* CTAs */}
-          <motion.div variants={fadeUp} className="hero-ctas">
-            <Link href="/about" className="btn-hero-primary">
-              About Us <ArrowRight size={18} />
-            </Link>
-            <Link href="/contact" className="btn-hero-secondary">
-              Contact Us
-            </Link>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <div className="scroll-indicator" aria-hidden="true">
-          <span />
+        <div className="hero-content-box">
+          <h1 className="hero-h1">{t("hero_h1" as any)}</h1>
+          <p className="hero-h2">{t("hero_h2" as any)}</p>
+          <div className="hero-ctas">
+            <Link href="/contact" className="btn-hero-primary">{t("hero_quote" as any)}</Link>
+            <Link href="/about" className="btn-hero-secondary">{t("hero_plant" as any)}</Link>
+          </div>
         </div>
+
+        <dl className="hero-facts">
+          {["prod", "gcv", "area", "place"].map((k) => (
+            <div key={k}>
+              <dt>{t(`fact_${k}` as any)}</dt>
+              <dd>{t(`fact_${k}_label` as any)}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
@@ -156,7 +121,6 @@ export default function Home() {
         <motion.div className="container" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger} style={{ position: "relative" }}>
 
           <motion.div variants={fadeUp} style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span style={{ display: "inline-block", background: "#e8f3ec", color: "#196639", padding: "4px 12px", borderRadius: "20px", fontSize: "0.85rem", fontWeight: 600, marginBottom: "1rem" }}>🌱 Clean Energy • Green Future</span>
             <h2 className="section-title" style={{ fontSize: "2.5rem", fontWeight: 800, color: "#1a1a1a", marginBottom: "0.5rem" }}>
               {t("pvs_section_title" as any)}
             </h2>
@@ -222,14 +186,13 @@ export default function Home() {
         <motion.div className="container" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
 
           <motion.div variants={fadeUp} style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span style={{ display: "inline-block", background: "#e8f3ec", color: "#196639", padding: "4px 12px", borderRadius: "20px", fontSize: "0.85rem", fontWeight: 600, marginBottom: "1rem" }}>🌿 Waste to Wealth</span>
             <h2 className="section-title" style={{ fontSize: "2.5rem", fontWeight: 800, color: "#1a1a1a", marginBottom: "0.5rem" }}>
               {t("feed_section_title" as any)}
             </h2>
             <p style={{ color: "#555", fontSize: "1.1rem" }}>{t("feed_section_sub" as any)}</p>
           </motion.div>
 
-          <motion.div variants={stagger} className="mobile-swipe-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginBottom: "3rem" }}>
+          <motion.div variants={stagger} className="mobile-swipe-grid grid-4" style={{ gap: "1.5rem", marginBottom: "3rem" }}>
             {feedItems.map((item, idx) => (
               <motion.div
                 key={idx}
@@ -249,7 +212,7 @@ export default function Home() {
                 </div>
                 {/* Bottom Half (Image) */}
                 <div style={{ width: "100%", height: "180px", flexShrink: 0, position: "relative", overflow: "hidden" }}>
-                  <Image src={item.image} alt={item.key} fill style={{ objectFit: "cover", objectPosition: "center" }} />
+                  <Image src={item.image} alt={item.key} fill sizes="(max-width: 768px) 85vw, (max-width: 1100px) 50vw, 300px" style={{ objectFit: "cover", objectPosition: "center" }} />
                 </div>
               </motion.div>
             ))}
@@ -413,14 +376,14 @@ export default function Home() {
           </motion.div>
 
           {/* Bottom Badges */}
-          <motion.div className="badges-container" variants={fadeUp} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1.5rem", marginTop: "2rem", maxWidth: "1000px", margin: "2rem auto 0" }}>
+          <motion.div className="badges-container grid-4" variants={fadeUp} style={{ gap: "1.5rem", marginTop: "2rem", maxWidth: "1000px", margin: "2rem auto 0" }}>
             {[
               { icon: <Leaf color="#fff" size={18} />, bg: "#16a34a", title: "More Energy", desc: "Better energy generation through high calorific value" },
               { icon: <span style={{ fontSize: "14px", fontWeight: 800, color: "#fff" }}>CO₂</span>, bg: "#0f5132", title: "Low Emissions", desc: "Eco-friendly and clean operation" },
               { icon: <span style={{ fontSize: "18px" }}>🌱</span>, bg: "#c2e6cb", title: "Cost Savings", desc: "Savings through low ash, low moisture, and high efficiency" },
               { icon: <ShieldCheck color="#fff" size={18} />, bg: "#0f5132", title: "Reliable & Safe", desc: "Safe and reliable technology with the highest standards" }
             ].map((badge, idx) => (
-              <div key={idx} style={{ flex: "1 1 200px", background: "#fff", borderRadius: "16px", padding: "1rem", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 10px 20px rgba(0,0,0,0.04)", border: "1px solid #eaeaea" }}>
+              <div key={idx} style={{ background: "#fff", borderRadius: "16px", padding: "1rem", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 10px 20px rgba(0,0,0,0.04)", border: "1px solid #eaeaea" }}>
                 <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: badge.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   {badge.icon}
                 </div>
@@ -540,18 +503,39 @@ export default function Home() {
               </div>
 
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "1rem", fontWeight: 700, color: "#222" }}>
-                  <span style={{ fontSize: "1.1rem" }}>{t("roi_amount_label" as any)}: </span>
-                  <span style={{ color: "#111827", fontSize: "1.5rem" }}>₹{monthlySpend.toLocaleString("en-IN")}</span>
+                <label htmlFor="monthly-spend" style={{ display: "block", marginBottom: "0.5rem", fontWeight: 700, color: "#222", fontSize: "1.1rem" }}>
+                  {t("roi_amount_label" as any)}
+                </label>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", border: "2px solid #e5e7eb", borderRadius: "12px", padding: "10px 16px", background: "#fff" }}>
+                  <span style={{ fontSize: "1.5rem", fontWeight: 800, color: "#6b7280" }}>₹</span>
+                  <input
+                    id="monthly-spend"
+                    type="text"
+                    inputMode="numeric"
+                    value={spendText ?? monthlySpend.toLocaleString("en-IN")}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => {
+                      const digits = e.target.value.replace(/\D/g, "").slice(0, 9);
+                      setSpendText(digits);
+                      setMonthlySpend(Number(digits));
+                    }}
+                    onBlur={() => {
+                      if (!monthlySpend) setMonthlySpend(50000);
+                      setSpendText(null);
+                    }}
+                    style={{ width: "100%", minWidth: 0, border: "none", background: "transparent", fontSize: "1.5rem", fontWeight: 800, color: "#111827" }}
+                  />
                 </div>
+                <div style={{ margin: "8px 0 1rem", fontSize: "0.85rem", color: "#6b7280" }}>{t("calc_type_hint" as any)}</div>
                 <input
                   type="range"
                   min={50000}
                   max={2000000}
                   step={10000}
                   value={monthlySpend}
-                  onChange={(e) => setMonthlySpend(+e.target.value)}
-                  style={{ width: "100%", height: "12px", borderRadius: "6px", appearance: "none", background: `linear-gradient(to right, #111827 ${(monthlySpend - 50000) / 19500}%, #e5e7eb ${(monthlySpend - 50000) / 19500}%)`, outline: "none", cursor: "pointer" }}
+                  onChange={(e) => { setSpendText(null); setMonthlySpend(+e.target.value); }}
+                  aria-label={t("roi_amount_label" as any)}
+                  style={{ width: "100%", height: "12px", borderRadius: "6px", appearance: "none", background: `linear-gradient(to right, #111827 ${sliderPct}%, #e5e7eb ${sliderPct}%)`, outline: "none", cursor: "pointer" }}
                   className="custom-range"
                 />
                 <div style={{ display: "flex", justifyContent: "space-between", marginTop: "12px", fontSize: "0.85rem", color: "#9ca3af", fontWeight: 600 }}>
@@ -561,89 +545,69 @@ export default function Home() {
             </div>
 
             {/* Visualizer (Right Side) */}
-            <div style={{ flex: "2 1 600px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <h3 style={{ fontSize: "1.4rem", fontWeight: 800, color: "#111827", marginBottom: "2rem" }}>Your Financial Impact</h3>
-              
-              <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-                {/* Fossil Fuel Bar */}
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px", flexWrap: "wrap", gap: "10px" }}>
-                    <span style={{ fontWeight: 700, color: "#ef4444", fontSize: "1rem", display: "flex", alignItems: "center", gap: "6px" }}><TrendingDown size={18} /> Current {fuelType === "coal" ? "Coal" : fuelType === "diesel" ? "Diesel" : "Gas"} Spend</span>
-                    <span style={{ fontWeight: 800, color: "#ef4444", fontSize: "1.2rem" }}>₹{monthlySpend.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div style={{ width: "100%", height: "40px", background: "#fee2e2", borderRadius: "20px", overflow: "hidden", border: "1px solid #fca5a5" }}>
-                    <motion.div 
-                      layout
-                      initial={{ width: 0 }} 
-                      animate={{ width: "100%" }} 
-                      transition={{ type: "spring", bounce: 0, duration: 0.8 }} 
-                      style={{ height: "100%", background: "linear-gradient(90deg, #ef4444, #dc2626)" }} 
-                    />
-                  </div>
-                </div>
+            <div style={{ flex: "2 1 600px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: "1.5rem" }}>
+              <div>
+                <h3 style={{ fontSize: "1.4rem", fontWeight: 800, color: "#111827", marginBottom: "0.5rem" }}>{t("calc_title" as any)}</h3>
+                <p style={{ margin: 0, fontSize: "1.1rem", color: "#374151", lineHeight: 1.5 }}>{t("calc_summary" as any).replace("{n}", String(savingsPct))}</p>
+              </div>
 
-                {/* Bio-Pellets Bar */}
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px", flexWrap: "wrap", gap: "10px" }}>
-                    <span style={{ fontWeight: 700, color: "#16a34a", fontSize: "1rem", display: "flex", alignItems: "center", gap: "6px" }}><Leaf size={18} /> MAHAURJA Bio-Pellets</span>
-                    <span style={{ fontWeight: 800, color: "#16a34a", fontSize: "1.2rem" }}>₹{(monthlySpend - savings).toLocaleString("en-IN")}</span>
-                  </div>
-                  <div style={{ width: "100%", height: "40px", background: "#f3f4f6", borderRadius: "20px", overflow: "hidden", display: "flex", border: "1px solid #e5e7eb" }}>
-                    <motion.div 
-                      layout
-                      initial={{ width: 0 }} 
-                      animate={{ width: `${((monthlySpend - savings) / monthlySpend) * 100}%` }} 
-                      transition={{ type: "spring", bounce: 0, duration: 0.8 }} 
-                      style={{ height: "100%", background: "linear-gradient(90deg, #22c55e, #16a34a)" }} 
-                    />
-                    <motion.div 
-                      layout
-                      initial={{ width: 0, opacity: 0 }} 
-                      animate={{ width: `${(savings / monthlySpend) * 100}%`, opacity: 1 }} 
-                      transition={{ type: "spring", bounce: 0, duration: 0.8 }} 
-                      style={{ height: "100%", background: "repeating-linear-gradient(45deg, #dcfce7, #dcfce7 10px, #bbf7d0 10px, #bbf7d0 20px)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", borderLeft: "2px solid #fff" }} 
-                    >
-                      <span className="pure-profit-text" style={{ fontSize: "clamp(0.7rem, 2vw, 0.9rem)", fontWeight: 800, color: "#166534", whiteSpace: "nowrap", padding: "0 10px", textShadow: "0 1px 2px rgba(255,255,255,0.8)" }}>PURE PROFIT: ₹{savings.toLocaleString("en-IN")}</span>
-                    </motion.div>
-                  </div>
+              {/* Current fuel cost */}
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "8px", flexWrap: "wrap", gap: "10px" }}>
+                  <span style={{ fontWeight: 700, color: "#dc2626", display: "flex", alignItems: "center", gap: "6px" }}><TrendingDown size={18} /> {t("calc_now" as any)} {fuelName}</span>
+                  <span style={{ fontWeight: 800, color: "#dc2626", fontSize: "1.4rem" }}>{inr(monthlySpend)} <small style={{ fontSize: "0.8rem", fontWeight: 600 }}>{t("calc_month" as any)}</small></span>
+                </div>
+                <div style={{ height: "28px", borderRadius: "14px", background: "linear-gradient(90deg, #ef4444, #dc2626)" }} />
+              </div>
+
+              {/* Pellet cost + saved part */}
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "8px", flexWrap: "wrap", gap: "10px" }}>
+                  <span style={{ fontWeight: 700, color: "#15803d", display: "flex", alignItems: "center", gap: "6px" }}><Leaf size={18} /> {t("calc_pellets" as any)}</span>
+                  <span style={{ fontWeight: 800, color: "#15803d", fontSize: "1.4rem" }}>{inr(pelletSpend)} <small style={{ fontSize: "0.8rem", fontWeight: 600 }}>{t("calc_month" as any)}</small></span>
+                </div>
+                <div style={{ height: "28px", borderRadius: "14px", overflow: "hidden", display: "flex", background: "repeating-linear-gradient(45deg, #dcfce7, #dcfce7 10px, #bbf7d0 10px, #bbf7d0 20px)" }}>
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${100 - savingsPct}%` }}
+                    transition={{ type: "spring", bounce: 0, duration: 0.8 }}
+                    style={{ height: "100%", background: "linear-gradient(90deg, #22c55e, #16a34a)", borderRight: "2px solid #fff" }}
+                  />
+                  <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: 800, color: "#166534", whiteSpace: "nowrap" }}>{t("calc_save" as any)} {savingsPct}%</div>
                 </div>
               </div>
 
-              {/* Bottom Highlights */}
-              <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", marginTop: "3rem" }}>
-                <div style={{ flex: "1 1 250px", background: "linear-gradient(135deg, #0f5132 0%, #16a34a 100%)", borderRadius: "20px", padding: "2rem", color: "#fff", display: "flex", alignItems: "center", gap: "1.5rem", boxShadow: "0 10px 30px rgba(22,163,74,0.2)" }}>
-                  <div className="hide-on-mobile" style={{ background: "rgba(255,255,255,0.2)", width: "60px", height: "60px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <CircleDollarSign size={32} color="#fff" />
+              {/* The result */}
+              <div style={{ background: "linear-gradient(135deg, #0f5132 0%, #16a34a 100%)", borderRadius: "20px", padding: "1.5rem 2rem", color: "#fff", display: "flex", flexWrap: "wrap", gap: "1.5rem", boxShadow: "0 10px 30px rgba(22,163,74,0.2)" }}>
+                {[
+                  { label: t("calc_monthly" as any), value: savings },
+                  { label: t("calc_yearly" as any), value: savings * 12 }
+                ].map((item) => (
+                  <div key={item.label} style={{ flex: "1 1 200px" }}>
+                    <div style={{ fontSize: "0.9rem", fontWeight: 600, opacity: 0.9 }}>{item.label}</div>
+                    <div style={{ fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 800, lineHeight: 1.2 }}>{inr(item.value)}</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: "0.85rem", fontWeight: 600, opacity: 0.9, textTransform: "uppercase", letterSpacing: "1px" }}>Total Monthly Savings</div>
-                    <div style={{ fontSize: "2.2rem", fontWeight: 800, lineHeight: 1, marginTop: "4px" }}>₹{savings.toLocaleString("en-IN")}</div>
-                  </div>
-                </div>
-
-                <div style={{ flex: "1 1 250px", background: "#f0fdf4", border: "1px solid #dcfce7", borderRadius: "20px", padding: "2rem", display: "flex", alignItems: "center", gap: "1.5rem" }}>
-                  <div className="hide-on-mobile" style={{ background: "#dcfce7", width: "60px", height: "60px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <Leaf size={32} color="#16a34a" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#166534", textTransform: "uppercase", letterSpacing: "1px" }}>CO₂ Saved Annually</div>
-                    <div style={{ fontSize: "2.2rem", fontWeight: 800, lineHeight: 1, marginTop: "4px", color: "#16a34a" }}>{co2Annual.toLocaleString()} <span style={{ fontSize: "0.9rem" }}>Tons</span></div>
-                  </div>
-                </div>
+                ))}
               </div>
 
+              <div style={{ background: "#f0fdf4", border: "1px solid #dcfce7", borderRadius: "14px", padding: "0.75rem 1.25rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", color: "#166534", fontWeight: 700 }}>
+                <span>🌿 {t("calc_co2" as any)}</span>
+                <span>{co2Annual.toLocaleString("en-IN")} {t("calc_tons" as any)}</span>
+              </div>
+
+              <p style={{ margin: 0, fontSize: "0.8rem", color: "#6b7280" }}>{t("calc_note" as any)}</p>
             </div>
           </motion.div>
           
           {/* Bottom Badges */}
-          <motion.div variants={fadeUp} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginTop: "1rem", maxWidth: "1200px", margin: "1.5rem auto 0" }}>
+          <motion.div className="grid-4" variants={fadeUp} style={{ gap: "1rem", marginTop: "1rem", maxWidth: "1200px", margin: "1.5rem auto 0" }}>
             {[
               { icon: <CircleDollarSign color="#16a34a" size={24} />, title: "Low Cost", desc: "Reduced fuel cost and higher savings" },
               { icon: <TrendingUp color="#16a34a" size={24} />, title: "Higher Profits", desc: "More energy, better efficiency, and better returns" },
               { icon: <Cloud color="#16a34a" size={24} />, title: "Environment Friendly", desc: "Low emissions, clean environment, and sustainable development" },
               { icon: <ShieldCheck color="#16a34a" size={24} />, title: "Reliable Solution", desc: "Trust in high-quality biomass pellets" }
             ].map((badge, idx) => (
-              <div key={idx} style={{ flex: "1 1 200px", background: "#f8fdfa", borderRadius: "16px", padding: "1rem", display: "flex", alignItems: "center", gap: "12px", border: "none" }}>
+              <div key={idx} style={{ background: "#f8fdfa", borderRadius: "16px", padding: "1rem", display: "flex", alignItems: "center", gap: "12px", border: "none" }}>
                 <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   {badge.icon}
                 </div>

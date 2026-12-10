@@ -111,7 +111,7 @@ export default function Contact() {
               <div style={{ position: "absolute", bottom: "4rem", left: "2rem", width: "100px", height: "100px", backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 2px, transparent 2px)", backgroundSize: "15px 15px", opacity: 0.5 }} />
 
               {/* Factory Image Blended at the Bottom */}
-              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "60%", backgroundImage: "url('/assets/images/about.png')", backgroundSize: "cover", backgroundPosition: "center bottom", zIndex: 0 }} />
+              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "60%", backgroundImage: "url('/assets/images/about.webp')", backgroundSize: "cover", backgroundPosition: "center bottom", zIndex: 0 }} />
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "65%", background: "linear-gradient(to bottom, #06402b 0%, rgba(6,64,43,0.7) 40%, rgba(6,64,43,0.85) 100%)", zIndex: 0 }} />
 
               <div style={{ position: "relative", zIndex: 2, padding: "4rem 3rem" }}>
@@ -214,7 +214,7 @@ export default function Contact() {
                 </div>
 
                 <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
-                  <div style={{ flex: "1 1 45%" }}>
+                  <div style={{ flex: "1 1 220px" }}>
                     <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#374151" }}>
                       {t("rfq_name" as any)} <span style={{ color: "#ef4444" }}>*</span>
                     </label>
@@ -226,7 +226,7 @@ export default function Contact() {
                     </div>
                   </div>
                   {inquiryType === "company" && (
-                    <div style={{ flex: "1 1 45%" }}>
+                    <div style={{ flex: "1 1 220px" }}>
                       <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#374151" }}>
                         {t("rfq_company" as any)} <span style={{ color: "#ef4444" }}>*</span>
                       </label>
@@ -241,7 +241,7 @@ export default function Contact() {
                 </div>
                 
                 <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
-                  <div style={{ flex: "1 1 45%" }}>
+                  <div style={{ flex: "1 1 220px" }}>
                     <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#374151" }}>
                       {t("rfq_phone" as any)} <span style={{ color: "#ef4444" }}>*</span>
                     </label>
@@ -252,7 +252,7 @@ export default function Contact() {
                       <input name="phone" value={formData.phone} onChange={handleChange} type="tel" placeholder="+91 98765 43210" required style={{ width: "100%", padding: "0.8rem 1rem 0.8rem 2.5rem", border: "1px solid #d1d5db", borderRadius: "8px", background: "#ffffff", fontFamily: "inherit", fontSize: "0.95rem", outline: "none", transition: "all 0.2s" }} onFocus={(e) => { e.target.style.borderColor = "#16a34a"; e.target.style.boxShadow = "0 0 0 3px rgba(22,163,74,0.1)"; }} onBlur={(e) => { e.target.style.borderColor = "#d1d5db"; e.target.style.boxShadow = "none"; }} />
                     </div>
                   </div>
-                  <div style={{ flex: "1 1 45%" }}>
+                  <div style={{ flex: "1 1 220px" }}>
                     <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#374151" }}>
                       {t("rfq_email" as any)} <span style={{ color: "#ef4444" }}>*</span>
                     </label>
@@ -268,7 +268,7 @@ export default function Contact() {
                 {inquiryType === "company" && (
                   <>
                     <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
-                      <div style={{ flex: "1 1 45%" }}>
+                      <div style={{ flex: "1 1 220px" }}>
                         <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#374151" }}>
                           {t("rfq_boiler" as any)}
                         </label>
@@ -279,7 +279,7 @@ export default function Contact() {
                           <input name="boiler" value={formData.boiler} onChange={handleChange} type="text" placeholder="e.g. 5 TPH Fire Tube Boiler" style={{ width: "100%", padding: "0.8rem 1rem 0.8rem 2.5rem", border: "1px solid #d1d5db", borderRadius: "8px", background: "#ffffff", fontFamily: "inherit", fontSize: "0.95rem", outline: "none", transition: "all 0.2s" }} onFocus={(e) => { e.target.style.borderColor = "#16a34a"; e.target.style.boxShadow = "0 0 0 3px rgba(22,163,74,0.1)"; }} onBlur={(e) => { e.target.style.borderColor = "#d1d5db"; e.target.style.boxShadow = "none"; }} />
                         </div>
                       </div>
-                      <div style={{ flex: "1 1 45%" }}>
+                      <div style={{ flex: "1 1 220px" }}>
                         <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#374151" }}>
                           {t("rfq_size" as any)}
                         </label>
@@ -373,6 +373,7 @@ export default function Contact() {
                   src="/assets/images/mapdes.webp" 
                   alt="Mahaurja Plant Location" 
                   width={1400}
+                  sizes="(max-width: 1400px) 100vw, 1400px"
                   height={800}
                   style={{ width: "100%", height: "auto", display: "block" }}
                 />
@@ -382,6 +383,7 @@ export default function Contact() {
                   src="/assets/images/mapp.webp" 
                   alt="Mahaurja Plant Location Mobile" 
                   width={800}
+                  sizes="100vw"
                   height={800}
                   style={{ width: "100%", height: "auto", display: "block" }}
                 />

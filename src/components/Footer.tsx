@@ -13,7 +13,7 @@ export function Footer() {
 
           {/* Left Column - About */}
           <div className="flex flex-col">
-            <h3 className="text-white font-bold text-base mb-2">
+            <h3 className="!text-white font-bold text-base mb-2">
               About
             </h3>
             <div className="flex w-full mb-6">
@@ -28,7 +28,7 @@ export function Footer() {
 
           {/* Middle Column - Menu */}
           <div className="flex flex-col">
-            <h3 className="text-white font-bold text-base mb-2">
+            <h3 className="!text-white font-bold text-base mb-2">
               Menu
             </h3>
             <div className="flex w-full mb-6">
@@ -47,7 +47,7 @@ export function Footer() {
           
           {/* Right Column - Contact */}
           <div className="flex flex-col">
-            <h3 className="text-white font-bold text-base mb-2">
+            <h3 className="!text-white font-bold text-base mb-2">
               Contact
             </h3>
             <div className="flex w-full mb-6">
@@ -56,21 +56,29 @@ export function Footer() {
             </div>
             
             <div className="flex flex-col space-y-6 text-[13px] text-slate-300 leading-relaxed">
-              <div className="flex flex-col gap-2">
-                <span className="text-slate-400">Phone & WhatsApp:</span>
-                <div className="flex flex-wrap gap-3">
-                  <a href="tel:+919340212401" className="flex items-center gap-1.5 text-[#4ade80] hover:text-white transition-colors bg-[#4ade80]/10 px-3 py-1.5 rounded-lg border border-[#4ade80]/20 font-medium">
-                    <Phone size={14} /> Call
+              <div className="divide-y divide-slate-700 border-y border-slate-700">
+                {[
+                  { href: "tel:+919340212401", icon: <Phone size={18} />, label: "Call us", value: "+91 93402 12401" },
+                  { href: "https://wa.me/919340212401", icon: <MessageCircle size={18} />, label: "WhatsApp", value: "Send us a message" },
+                ].map((c) => (
+                  <a
+                    key={c.label}
+                    href={c.href}
+                    {...(c.href.startsWith("https") && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="group flex items-center gap-3 py-3"
+                  >
+                    <span className="text-[#4ade80]">{c.icon}</span>
+                    <span className="flex flex-col">
+                      <span className="text-slate-400 text-xs">{c.label}</span>
+                      <span className="text-white text-[15px] font-semibold group-hover:text-[#4ade80] transition-colors">{c.value}</span>
+                    </span>
                   </a>
-                  <a href="https://wa.me/919340212401" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[#22c55e] hover:text-white transition-colors bg-[#22c55e]/10 px-3 py-1.5 rounded-lg border border-[#22c55e]/20 font-medium">
-                    <MessageCircle size={14} /> WhatsApp
-                  </a>
-                </div>
+                ))}
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-slate-400">Email:</span>
                 <a href="mailto:harsh@bharatindustrialrenewables.com" className="flex items-center gap-2 text-slate-300 hover:text-[#4ade80] transition-colors underline underline-offset-4 decoration-slate-700 hover:decoration-[#4ade80]">
-                  <Mail size={16} /> harsh@bharatindustrialrenewables.com
+                  <Mail size={16} className="flex-shrink-0" /> <span className="break-all">harsh@bharatindustrialrenewables.com</span>
                 </a>
               </div>
               <div className="flex flex-col gap-2">

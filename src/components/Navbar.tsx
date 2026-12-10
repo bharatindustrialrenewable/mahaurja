@@ -39,7 +39,7 @@ export function Navbar() {
   return (
     <nav className={`navbar ${isScrolled ? "scrolled" : ""} ${isTransparent ? "transparent" : ""}`}>
       <Link href="/" className="nav-brand">
-        <img src="/assets/images/logo.png" alt="Mahaurja Logo" style={{ height: "72px", objectFit: "contain" }} />
+        <img src="/assets/images/logo.webp" alt="Mahaurja Logo" style={{ height: "72px", objectFit: "contain" }} />
       </Link>
       
       {/* Desktop Links */}
@@ -137,7 +137,7 @@ export function Navbar() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem", paddingBottom: "1rem", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
               <Link href="/" className="nav-brand" style={{ gap: "0.5rem", background: "white", padding: "0.5rem", borderRadius: "10px" }} onClick={() => setIsMobileMenuOpen(false)}>
-                <img src="/assets/images/logo.png" alt="Mahaurja Logo" style={{ height: "40px", objectFit: "contain" }} />
+                <img src="/assets/images/logo.webp" alt="Mahaurja Logo" style={{ height: "40px", objectFit: "contain" }} />
               </Link>
               <button onClick={() => setIsMobileMenuOpen(false)} style={{ background: "rgba(255,255,255,0.1)", border: "none", cursor: "pointer", color: "white", padding: "0.5rem", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <X size={24} />

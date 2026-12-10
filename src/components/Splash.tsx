@@ -39,7 +39,7 @@ export function Splash() {
           }}
         >
           <motion.img
-            src="/assets/images/logo1.png"
+            src="/assets/images/logo1.webp"
             alt="Mahaurja Initial Logo"
             initial={{ scale: 0.9, opacity: 0, y: 15 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}

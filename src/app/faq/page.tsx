@@ -114,7 +114,8 @@ export default function FAQ() {
           alt="FAQ Mahaurja" 
           fill 
           style={{ objectFit: "cover", objectPosition: "center" }}
-          priority 
+          preload
+          sizes="100vw"
         />
         {/* Dark gradient overlay so text is readable */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, background: "linear-gradient(to right, rgba(6,64,36,0.9) 0%, rgba(6,64,36,0.6) 40%, rgba(6,64,36,0.1) 100%)", zIndex: 1 }} />
